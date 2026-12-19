@@ -4,79 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mace and Rains: Join the waitlist</title>
-<meta name="description" content="Fresh Karnataka spices, straight from the farm. Join the Mace and Rains waitlist.">
+<meta name="description" content="Spices from Karnataka, from a farm that is just beginning. Join the Mace and Rains waitlist.">
+<meta property="og:title" content="Mace and Rains: Join the waitlist">
+<meta property="og:description" content="Spices from Karnataka, from a farm that is just beginning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f6efe3;--ink:#2a1d14;--clay:#a8431f;--gold:#d9a441;--leaf:#3f5b3a;--card:#fffaf1;--line:#e3d5bf}
+  :root{--ink:#1D2A22;--paper:#F6F1E7;--chilli:#9E3B22;--gold:#D9962B;--card:#FFFBF3;--line:#E4D9C4;--muted:#5d6a60}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
-  .wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
-  .brand{letter-spacing:.18em;text-transform:uppercase;font:600 12px/1 system-ui,sans-serif;color:var(--clay)}
-  h1{font-size:34px;line-height:1.15;margin:14px 0 10px}
-  .lead{font-size:17px;margin:0 0 24px;color:#4b3a2d}
-  form,.thanks{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-  label,.legend{display:block;font:600 14px/1.3 system-ui,sans-serif;margin:16px 0 6px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  h1,h2,.serif{font-family:Fraunces,Georgia,serif}
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px}
+  .hero{background:var(--ink);color:var(--paper);padding:40px 0 48px}
+  .brand{letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--gold)}
+  h1{font-size:36px;line-height:1.12;margin:16px 0 14px;font-weight:700}
+  .hero p{font-size:18px;margin:0 0 24px;color:#e7dfcf}
+  .btn{display:inline-block;padding:14px 22px;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+  section{padding:40px 0 8px}
+  h2{font-size:26px;line-height:1.2;margin:0 0 14px}
+  .story p{margin:0 0 14px;font-size:17px}
+  .pill{display:inline-block;background:#efe5d0;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--chilli);margin-bottom:14px}
+  .points{display:grid;gap:12px;margin:6px 0 0}
+  .point{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .point b{display:block;margin-bottom:2px}
+  .point span{color:var(--muted);font-size:15px}
+  form,.thanks{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:8px}
+  label,.legend{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
   label:first-of-type{margin-top:0}
-  input[type=text],input[type=tel]{width:100%;padding:13px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=text],input[type=tel]{width:100%;padding:13px 14px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
   input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{position:relative}
-  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
-  .chip span{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 14px system-ui,sans-serif}
-  .chip input:checked + span{background:var(--clay);border-color:var(--clay);color:#fff}
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%}
+  .chip span{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:500}
+  .chip input:checked + span{background:var(--chilli);border-color:var(--chilli);color:#fff}
   .chip input:focus-visible + span{outline:2px solid var(--gold)}
-  button{width:100%;margin-top:22px;padding:15px;font:700 16px system-ui,sans-serif;color:#fff;background:var(--leaf);border:0;border-radius:12px;cursor:pointer}
-  button:disabled{opacity:.6;cursor:wait}
-  .note{font:13px/1.45 system-ui,sans-serif;color:#6b5a4b;margin-top:14px}
-  .err{color:#b3261e;font:13px system-ui,sans-serif;margin-top:8px;min-height:1em}
+  button.submit{width:100%;margin-top:22px;padding:15px;font:700 16px Inter,system-ui,sans-serif;color:#fff;background:var(--ink);border:0;border-radius:12px;cursor:pointer}
+  button.submit:disabled{opacity:.6;cursor:wait}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  .err{color:#b3261e;font-size:13px;margin-top:8px;min-height:1em}
   .thanks{display:none;text-align:center}
-  .thanks h2{margin:8px 0}
-  .tick{width:56px;height:56px;border-radius:50%;background:var(--leaf);color:#fff;font-size:30px;line-height:56px;margin:0 auto}
-  footer{margin-top:22px;text-align:center;font:12px system-ui,sans-serif;color:#8a7762}
+  .tick{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--gold);font-size:30px;line-height:56px;margin:0 auto}
+  .thanks h2{margin-top:12px}
+  footer{padding:36px 0 48px;text-align:center;font-size:12px;color:var(--muted)}
+  a{color:var(--chilli)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">Mace and Rains</div>
-  <h1>Fresh Karnataka spices, straight from the farm.</h1>
-  <p class="lead">Join the waitlist and be first to know when we launch. We will WhatsApp you about launches only.</p>
-
-  <form id="f" novalidate>
-    <label for="name">Your name</label>
-    <input id="name" type="text" autocomplete="name" required>
-
-    <label for="wa">WhatsApp number</label>
-    <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98XXXXXXXX" required>
-
-    <label for="city">City</label>
-    <input id="city" type="text" autocomplete="address-level2">
-
-    <div class="legend">Which spice do you want most?</div>
-    <div class="chips" id="chips">
-      <label class="chip"><input type="radio" name="spice" value="Malnad black pepper"><span>Malnad black pepper</span></label>
-      <label class="chip"><input type="radio" name="spice" value="Coorg cardamom"><span>Coorg cardamom</span></label>
-      <label class="chip"><input type="radio" name="spice" value="Byadgi chilli"><span>Byadgi chilli</span></label>
-      <label class="chip"><input type="radio" name="spice" value="Mace and nutmeg"><span>Mace and nutmeg</span></label>
-      <label class="chip"><input type="radio" name="spice" value="Ready masala powders"><span>Ready masala powders</span></label>
-    </div>
-
-    <div class="err" id="err" role="alert"></div>
-    <button type="submit" id="go">Join the waitlist</button>
-    <p class="note">By joining, you agree we may WhatsApp you about Mace and Rains launches. We will never share your number.</p>
-  </form>
-
-  <div class="thanks" id="thanks">
-    <div class="tick">✓</div>
-    <h2>You are on the list!</h2>
-    <p>Thank you. We will WhatsApp you when Mace and Rains spices are ready.</p>
-    <p class="note">Meanwhile, follow the farm story on Instagram: <a href="https://www.instagram.com/maceandrains/">@maceandrains</a></p>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">Mace and Rains</div>
+    <h1>Spices from Karnataka, from a farm that is just beginning.</h1>
+    <p>We are building a spice brand the slow, honest way. Join the waitlist and be first to know when we launch.</p>
+    <a class="btn" href="#join">Join the waitlist</a>
   </div>
+</header>
 
-  <footer>Mace and Rains · Karnataka, India</footer>
-</div>
+<main class="wrap">
+  <section class="story">
+    <span class="pill">Our story</span>
+    <h2>We bought land. We haven't planted a thing yet.</h2>
+    <p>Mace and Rains begins in Ripponpet, Karnataka. Our own harvest is a few years away, so we are starting with what we can do right now: learn from farmers across Karnataka, taste before we trust, and build the brand openly, one step at a time.</p>
+    <p>Our name comes from the two things a spice farm lives on: mace, the red lace around a nutmeg, and the rains of the Western Ghats.</p>
+  </section>
+
+  <section>
+    <h2>What to expect from us</h2>
+    <div class="points">
+      <div class="point"><b>Karnataka first</b><span>Pepper, cardamom, Byadgi chilli, mace and nutmeg from the farms and regions that made them famous.</span></div>
+      <div class="point"><b>Shown, not claimed</b><span>We share where each spice comes from and the story behind it, with the source on screen. No health claims.</span></div>
+      <div class="point"><b>You hear first</b><span>Waitlist members get the launch news before anyone else, on WhatsApp, and nothing else from us.</span></div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2>Join the waitlist</h2>
+    <form id="f" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" type="text" autocomplete="name" required>
+
+      <label for="wa">WhatsApp number</label>
+      <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98XXXXXXXX" required>
+
+      <label for="city">City</label>
+      <input id="city" type="text" autocomplete="address-level2">
+
+      <div class="legend">Which spice do you want most?</div>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="spice" value="Malnad black pepper"><span>Malnad black pepper</span></label>
+        <label class="chip"><input type="radio" name="spice" value="Coorg cardamom"><span>Coorg cardamom</span></label>
+        <label class="chip"><input type="radio" name="spice" value="Byadgi chilli"><span>Byadgi chilli</span></label>
+        <label class="chip"><input type="radio" name="spice" value="Mace and nutmeg"><span>Mace and nutmeg</span></label>
+        <label class="chip"><input type="radio" name="spice" value="Ready masala powders"><span>Ready masala powders</span></label>
+      </div>
+
+      <div class="err" id="err" role="alert"></div>
+      <button class="submit" type="submit" id="go">Join the waitlist</button>
+      <p class="note">By joining, you agree we may WhatsApp you about Mace and Rains launches. We will never share your number.</p>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <div class="tick">✓</div>
+      <h2>You are on the list!</h2>
+      <p>Thank you. We will WhatsApp you when Mace and Rains spices are ready.</p>
+      <p class="note">Meanwhile, follow the farm story on Instagram: <a href="https://www.instagram.com/maceandrains/">@maceandrains</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>Mace and Rains · Ripponpet, Karnataka, India</footer>
 
 <script>
   var ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScjr0jZJJ-lop1tdEe9sMJbh0le_bKhCmfwVWfJYEWQfJOLgQ/formResponse";
   var F = {name:"entry.2043381927", wa:"entry.1361091689", city:"entry.476663291", spice:"entry.1876971463"};
+  var SRC = (new URLSearchParams(location.search).get("src") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 20);
   var form = document.getElementById("f"), err = document.getElementById("err"), go = document.getElementById("go");
 
   form.addEventListener("submit", function(e){
@@ -93,10 +136,11 @@
     var body = new URLSearchParams();
     body.append(F.name, name);
     body.append(F.wa, wa);
-    if(city) body.append(F.city, city);
+    var cityVal = city + (SRC ? (city ? " " : "") + "[src:" + SRC + "]" : "");
+    if(cityVal) body.append(F.city, cityVal);
     if(pick) body.append(F.spice, pick.value);
     fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()})
-      .then(function(){ form.style.display = "none"; document.getElementById("thanks").style.display = "block"; window.scrollTo(0,0); })
+      .then(function(){ form.style.display = "none"; document.getElementById("thanks").style.display = "block"; document.getElementById("thanks").scrollIntoView({block:"center"}); })
       .catch(function(){ go.disabled = false; go.textContent = "Join the waitlist"; err.textContent = "Could not send. Please check your connection and try again."; });
   });
 </script>
