@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mace and Rains: Join the waitlist</title>
+<meta name="description" content="Fresh Karnataka spices, straight from the farm. Join the Mace and Rains waitlist.">
+<style>
+  :root{--bg:#f6efe3;--ink:#2a1d14;--clay:#a8431f;--gold:#d9a441;--leaf:#3f5b3a;--card:#fffaf1;--line:#e3d5bf}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+  .wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+  .brand{letter-spacing:.18em;text-transform:uppercase;font:600 12px/1 system-ui,sans-serif;color:var(--clay)}
+  h1{font-size:34px;line-height:1.15;margin:14px 0 10px}
+  .lead{font-size:17px;margin:0 0 24px;color:#4b3a2d}
+  form,.thanks{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  label,.legend{display:block;font:600 14px/1.3 system-ui,sans-serif;margin:16px 0 6px}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=tel]{width:100%;padding:13px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .chip span{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 14px system-ui,sans-serif}
+  .chip input:checked + span{background:var(--clay);border-color:var(--clay);color:#fff}
+  .chip input:focus-visible + span{outline:2px solid var(--gold)}
+  button{width:100%;margin-top:22px;padding:15px;font:700 16px system-ui,sans-serif;color:#fff;background:var(--leaf);border:0;border-radius:12px;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .note{font:13px/1.45 system-ui,sans-serif;color:#6b5a4b;margin-top:14px}
+  .err{color:#b3261e;font:13px system-ui,sans-serif;margin-top:8px;min-height:1em}
+  .thanks{display:none;text-align:center}
+  .thanks h2{margin:8px 0}
+  .tick{width:56px;height:56px;border-radius:50%;background:var(--leaf);color:#fff;font-size:30px;line-height:56px;margin:0 auto}
+  footer{margin-top:22px;text-align:center;font:12px system-ui,sans-serif;color:#8a7762}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Mace and Rains</div>
+  <h1>Fresh Karnataka spices, straight from the farm.</h1>
+  <p class="lead">Join the waitlist and be first to know when we launch. We will WhatsApp you about launches only.</p>
+
+  <form id="f" novalidate>
+    <label for="name">Your name</label>
+    <input id="name" type="text" autocomplete="name" required>
+
+    <label for="wa">WhatsApp number</label>
+    <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98XXXXXXXX" required>
+
+    <label for="city">City</label>
+    <input id="city" type="text" autocomplete="address-level2">
+
+    <div class="legend">Which spice do you want most?</div>
+    <div class="chips" id="chips">
+      <label class="chip"><input type="radio" name="spice" value="Malnad black pepper"><span>Malnad black pepper</span></label>
+      <label class="chip"><input type="radio" name="spice" value="Coorg cardamom"><span>Coorg cardamom</span></label>
+      <label class="chip"><input type="radio" name="spice" value="Byadgi chilli"><span>Byadgi chilli</span></label>
+      <label class="chip"><input type="radio" name="spice" value="Mace and nutmeg"><span>Mace and nutmeg</span></label>
+      <label class="chip"><input type="radio" name="spice" value="Ready masala powders"><span>Ready masala powders</span></label>
+    </div>
+
+    <div class="err" id="err" role="alert"></div>
+    <button type="submit" id="go">Join the waitlist</button>
+    <p class="note">By joining, you agree we may WhatsApp you about Mace and Rains launches. We will never share your number.</p>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="tick">✓</div>
+    <h2>You are on the list!</h2>
+    <p>Thank you. We will WhatsApp you when Mace and Rains spices are ready.</p>
+    <p class="note">Meanwhile, follow the farm story on Instagram: <a href="https://www.instagram.com/maceandrains/">@maceandrains</a></p>
+  </div>
+
+  <footer>Mace and Rains · Karnataka, India</footer>
+</div>
+
+<script>
+  var ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScjr0jZJJ-lop1tdEe9sMJbh0le_bKhCmfwVWfJYEWQfJOLgQ/formResponse";
+  var F = {name:"entry.2043381927", wa:"entry.1361091689", city:"entry.476663291", spice:"entry.1876971463"};
+  var form = document.getElementById("f"), err = document.getElementById("err"), go = document.getElementById("go");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var wa = document.getElementById("wa").value.trim();
+    var city = document.getElementById("city").value.trim();
+    var pick = form.querySelector("input[name=spice]:checked");
+    var digits = wa.replace(/\D/g, "");
+    if(!name){ err.textContent = "Please enter your name."; return; }
+    if(digits.length < 10 || digits.length > 13){ err.textContent = "Please enter a valid WhatsApp number."; return; }
+    err.textContent = "";
+    go.disabled = true; go.textContent = "Joining...";
+    var body = new URLSearchParams();
+    body.append(F.name, name);
+    body.append(F.wa, wa);
+    if(city) body.append(F.city, city);
+    if(pick) body.append(F.spice, pick.value);
+    fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()})
+      .then(function(){ form.style.display = "none"; document.getElementById("thanks").style.display = "block"; window.scrollTo(0,0); })
+      .catch(function(){ go.disabled = false; go.textContent = "Join the waitlist"; err.textContent = "Could not send. Please check your connection and try again."; });
+  });
+</script>
+</body>
+</html>
